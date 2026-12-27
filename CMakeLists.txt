@@ -1,0 +1,14 @@
+cmake_minimum_required(VERSION 3.23)
+project(ray_tracer LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(glfw3 CONFIG REQUIRED)
+
+add_executable(ray_tracer
+    src/main.cpp
+    src/image.cpp
+)
+
+target_link_libraries(ray_tracer PUBLIC glfw)
