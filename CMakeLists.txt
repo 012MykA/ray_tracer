@@ -11,6 +11,7 @@ add_executable(ray_tracer
     src/image.cpp
     src/sphere.cpp
     src/hittable.cpp
+    src/hittable_list.cpp
 )
 
 target_link_libraries(ray_tracer PUBLIC glfw)

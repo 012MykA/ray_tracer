@@ -21,7 +21,7 @@ struct Vec3 {
     float data[3];
   };
 
-  Vec3(float value) : x{value}, y{value}, z{value} {}
+  explicit Vec3(float value) : x{value}, y{value}, z{value} {}
   Vec3(float _x, float _y, float _z) : x{_x}, y{_y}, z{_z} {}
   Vec3() : Vec3(0.0f) {}
 
@@ -63,6 +63,12 @@ inline Vec3 operator-(const Vec3& a, const Vec3& b) {
 inline Vec3 operator*(const Vec3& a, const Vec3& b) {
   return Vec3(a.x * b.x, a.y * b.y, a.z * b.z);
 }
+
+inline Vec3 operator+(const Vec3& v, float scalar) {
+  return Vec3(v.x + scalar, v.y + scalar, v.z + scalar);
+}
+
+inline Vec3 operator+(float scalar, const Vec3& v) { return v + scalar; }
 
 inline Vec3 operator*(float scalar, const Vec3& v) {
   return Vec3(scalar * v.x, scalar * v.y, scalar * v.z);

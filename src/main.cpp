@@ -1,12 +1,16 @@
 #include <iostream>
+#include <limits>
 #include <optional>
 #include <vector>
 
+#include "hittable_list.hpp"
 #include "image.hpp"
 #include "ray.hpp"
 #include "sphere.hpp"
 
 namespace {
+
+constexpr float infinity = std::numeric_limits<float>::max();
 
 Color SkyColor(const Ray& r) {
   Vec3 unit_direction = unit_vector(r.direction);
@@ -14,15 +18,11 @@ Color SkyColor(const Ray& r) {
   return (1.0 - a) * Color(1.0, 1.0, 1.0) + a * Color(0.5, 0.7, 1.0);
 }
 
-Sphere sphere{Point3(0, 0, -1), 0.5f};
-
-Color RayColor(const Ray& r) {
+Color RayColor(const Ray& r, const HittableList& world) {
   HitRecord hit;
-  if (sphere.Hit(r, 0, 1000, hit)) {
+  if (world.Hit(r, 0, infinity, hit)) {
     return (hit.normal + 1.0f) * 0.5f;
   }
-
-  // Sky
   return SkyColor(r);
 }
 
@@ -54,13 +54,17 @@ int main() {
   Point3 pixel00_loc =
       viewport_upper_left + 0.5f * (pixel_delta_u + pixel_delta_v);
 
+  HittableList world;
+  world.Add(std::make_shared<Sphere>(Point3{0, 0, -1}, 0.5f));
+  world.Add(std::make_shared<Sphere>(Point3{0, -100.5, -1}, 100));
+
   Image img{image_width, image_height};
   for (uint32_t y = 0; y < image_height; ++y) {
     for (uint32_t x = 0; x < image_width; ++x) {
       Vec3 dir = pixel00_loc - camera_center + ((float)x * pixel_delta_u) +
                  ((float)y * pixel_delta_v);
       Ray r{camera_center, dir};
-      Color col = RayColor(r);
+      Color col = RayColor(r, world);
       img.SetPixel(x, y, col);
     }
   }
