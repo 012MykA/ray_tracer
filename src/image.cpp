@@ -9,6 +9,22 @@
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include <stb_image_write.h>
 
+namespace {
+
+uint8_t LinearToSRGB8(float value) {
+  // Tonemapping
+  value = std::clamp(value, 0.0f, 1.0f);
+
+  // Gamma correction
+  // value = std::pow(value, 1.0f / 2.2f);
+
+  value *= 255.999f;
+
+  return static_cast<uint8_t>(value);
+}
+
+}  // namespace
+
 Image::Image(uint32_t width, uint32_t height)
     : m_Width(width), m_Height(height), m_Pixels(m_Width * m_Height) {}
 
@@ -20,18 +36,6 @@ const Color& Image::GetPixel(uint32_t x, uint32_t y) const {
 
 void Image::SetPixel(uint32_t x, uint32_t y, const Color& color) {
   m_Pixels[y * m_Width + x] = color;
-}
-
-static uint8_t LinearToSRGB8(float value) {
-  // Tonemapping
-  value = std::clamp(value, 0.0f, 1.0f);
-
-  // Gamma correction
-  // value = std::pow(value, 1.0f / 2.2f);
-
-  value *= 255.999f;
-
-  return static_cast<uint8_t>(value);
 }
 
 void Image::Save(const std::filesystem::path& filename) const {
