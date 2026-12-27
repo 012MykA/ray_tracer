@@ -23,9 +23,6 @@ void Image::SetPixel(uint32_t x, uint32_t y, const Color& color) {
 }
 
 static uint8_t LinearToSRGB8(float value) {
-  // Positive
-  value = std::max(0.0f, value);
-
   // Tonemapping
   value = std::clamp(value, 0.0f, 1.0f);
 
