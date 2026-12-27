@@ -4,7 +4,7 @@
 #include <filesystem>
 #include <vector>
 
-#include "color.hpp"
+#include "vec3.hpp"
 
 class Image {
  public:
