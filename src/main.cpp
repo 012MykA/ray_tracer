@@ -6,6 +6,14 @@
 #include "ray.hpp"
 #include "sphere.hpp"
 
+namespace {
+
+Color SkyColor(const Ray& r) {
+  Vec3 unit_direction = unit_vector(r.direction);
+  auto a = 0.5 * (unit_direction.y + 1.0);
+  return (1.0 - a) * Color(1.0, 1.0, 1.0) + a * Color(0.5, 0.7, 1.0);
+}
+
 std::optional<float> HitSphere(const Ray& r, const Sphere& sphere) {
   float a = dot(r.direction, r.direction);
   Vec3 oc = r.origin - sphere.center;
@@ -19,24 +27,24 @@ std::optional<float> HitSphere(const Ray& r, const Sphere& sphere) {
   return (-b - std::sqrt(discr)) / (2.0f * a);
 }
 
-static Sphere sphere{Point3(0, 0, -1), 0.5f};
-
 Color RayColor(const Ray& r) {
-  Vec3 unit_direction = unit_vector(r.direction);
-  auto a = 0.5 * (unit_direction.y + 1.0);
-
-  auto hit = HitSphere(r, sphere);
+  std::optional<float> hit = HitSphere(r, sphere);
   if (hit.has_value()) {
     float t = hit.value();
     if (t >= 0.0f) {
       Point3 hit_point = r.at(t);
-
       Vec3 normal = (unit_vector(hit_point - sphere.center) + 1.0f) * 0.5f;
       return normal;
     }
   }
-  return (1.0 - a) * Color(1.0, 1.0, 1.0) + a * Color(0.5, 0.7, 1.0);
+
+  // Sky
+  return SkyColor(r);
 }
+
+Sphere sphere{Point3(0, 0, -1), 0.5f};
+
+}  // namespace
 
 int main() {
   float aspect_ratio = 16.0 / 9.0;
