@@ -9,6 +9,8 @@ find_package(glfw3 CONFIG REQUIRED)
 add_executable(ray_tracer
     src/main.cpp
     src/image.cpp
+    src/sphere.cpp
+    src/hittable.cpp
 )
 
 target_link_libraries(ray_tracer PUBLIC glfw)

@@ -14,32 +14,12 @@ Color SkyColor(const Ray& r) {
   return (1.0 - a) * Color(1.0, 1.0, 1.0) + a * Color(0.5, 0.7, 1.0);
 }
 
-std::optional<float> HitSphere(const Ray& r, const Sphere& sphere) {
-  Vec3 oc = sphere.center - r.origin;
-
-  float a = r.direction.length_squared();
-  float half_b = dot(oc, r.direction);
-  float c = oc.length_squared() - sphere.radius * sphere.radius;
-
-  float discr = half_b * half_b - a * c;
-
-  if (discr < 0.0f) {
-    return std::nullopt;
-  }
-  return (half_b - std::sqrt(discr)) / a;
-}
-
 Sphere sphere{Point3(0, 0, -1), 0.5f};
 
 Color RayColor(const Ray& r) {
-  std::optional<float> hit = HitSphere(r, sphere);
-  if (hit.has_value()) {
-    float t = hit.value();
-    if (t >= 0.0f) {
-      Point3 hit_point = r.at(t);
-      Vec3 normal = (unit_vector(hit_point - sphere.center) + 1.0f) * 0.5f;
-      return normal;
-    }
+  HitRecord hit;
+  if (sphere.Hit(r, 0, 1000, hit)) {
+    return (hit.normal + 1.0f) * 0.5f;
   }
 
   // Sky
