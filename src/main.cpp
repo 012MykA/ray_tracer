@@ -1,5 +1,3 @@
-#include <stb_image_write.h>
-
 #include <iostream>
 #include <vector>
 
