@@ -15,16 +15,18 @@ Color SkyColor(const Ray& r) {
 }
 
 std::optional<float> HitSphere(const Ray& r, const Sphere& sphere) {
-  float a = dot(r.direction, r.direction);
-  Vec3 oc = r.origin - sphere.center;
-  float b = 2 * dot(oc, r.direction);
-  float c = dot(oc, oc) - sphere.radius * sphere.radius;
-  float discr = b * b - 4 * a * c;
+  Vec3 oc = sphere.center - r.origin;
+
+  float a = r.direction.length_squared();
+  float half_b = dot(oc, r.direction);
+  float c = oc.length_squared() - sphere.radius * sphere.radius;
+
+  float discr = half_b * half_b - a * c;
 
   if (discr < 0.0f) {
     return std::nullopt;
   }
-  return (-b - std::sqrt(discr)) / (2.0f * a);
+  return (half_b - std::sqrt(discr)) / a;
 }
 
 Sphere sphere{Point3(0, 0, -1), 0.5f};
