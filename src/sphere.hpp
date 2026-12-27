@@ -3,6 +3,6 @@
 #include "vec3.hpp"
 
 struct Sphere {
-  Point3 origin;
+  Point3 center;
   float radius;
 };

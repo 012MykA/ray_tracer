@@ -5,9 +5,23 @@
 #include "ray.hpp"
 #include "sphere.hpp"
 
+bool HitSphere(const Ray& r, const Sphere& sphere) {
+  float a = dot(r.direction, r.direction);
+  Vec3 oc = r.origin - sphere.center;
+  float b = 2 * dot(oc, r.direction);
+  float c = dot(oc, oc) - sphere.radius * sphere.radius;
+  float discr = b * b - 4 * a * c;
+  return true ? discr >= 0 : false;
+}
+
+static Sphere sphere{Point3(0, 0, -1), 0.5f};
+
 Color RayColor(const Ray& r) {
   Vec3 unit_direction = unit_vector(r.direction);
   auto a = 0.5 * (unit_direction.y + 1.0);
+
+  if (HitSphere(r, sphere)) return Color(1.0f, 0.0f, 0.0f);
+
   return (1.0 - a) * Color(1.0, 1.0, 1.0) + a * Color(0.5, 0.7, 1.0);
 }
 
@@ -37,13 +51,11 @@ int main() {
   Point3 pixel00_loc =
       viewport_upper_left + 0.5f * (pixel_delta_u + pixel_delta_v);
 
-  Sphere sphere;
-
   Image img{image_width, image_height};
   for (uint32_t y = 0; y < image_height; ++y) {
     for (uint32_t x = 0; x < image_width; ++x) {
-      Vec3 dir =
-          pixel00_loc + ((float)x * pixel_delta_u) + ((float)y * pixel_delta_v);
+      Vec3 dir = pixel00_loc - camera_center + ((float)x * pixel_delta_u) +
+                 ((float)y * pixel_delta_v);
       Ray r{camera_center, dir};
       Color col = RayColor(r);
       img.SetPixel(x, y, col);
