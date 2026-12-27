@@ -1,17 +1,16 @@
 #pragma once
 
-template <typename T = float>
 struct Vec3 {
-  Vec3(T value) : x{value}, y{value}, z{value} {}
-  Vec3(T _x, T _y, T _z) : x{_x}, y{_y}, z{_z} {}
+  Vec3(float value) : x{value}, y{value}, z{value} {}
+  Vec3(float _x, float _y, float _z) : x{_x}, y{_y}, z{_z} {}
   Vec3() : Vec3(0.0f) {}
 
   union {
     struct {
-      T x, y, z;
+      float x, y, z;
     };
     struct {
-      T r, g, b;
+      float r, g, b;
     };
   };
 };

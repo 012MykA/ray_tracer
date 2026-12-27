@@ -2,4 +2,4 @@
 
 #include "vec3.hpp"
 
-using Color = Vec3<>;
+using Color = Vec3;
