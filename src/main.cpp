@@ -27,6 +27,8 @@ std::optional<float> HitSphere(const Ray& r, const Sphere& sphere) {
   return (-b - std::sqrt(discr)) / (2.0f * a);
 }
 
+Sphere sphere{Point3(0, 0, -1), 0.5f};
+
 Color RayColor(const Ray& r) {
   std::optional<float> hit = HitSphere(r, sphere);
   if (hit.has_value()) {
@@ -41,8 +43,6 @@ Color RayColor(const Ray& r) {
   // Sky
   return SkyColor(r);
 }
-
-Sphere sphere{Point3(0, 0, -1), 0.5f};
 
 }  // namespace
 
