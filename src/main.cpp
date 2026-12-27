@@ -16,7 +16,7 @@ std::optional<float> HitSphere(const Ray& r, const Sphere& sphere) {
   if (discr < 0.0f) {
     return std::nullopt;
   }
-  return discr;
+  return (-b - std::sqrt(discr)) / (2.0f * a);
 }
 
 static Sphere sphere{Point3(0, 0, -1), 0.5f};
@@ -27,9 +27,14 @@ Color RayColor(const Ray& r) {
 
   auto hit = HitSphere(r, sphere);
   if (hit.has_value()) {
-    return Color(1, 0, 1);
-  }
+    float t = hit.value();
+    if (t >= 0.0f) {
+      Point3 hit_point = r.at(t);
 
+      Vec3 normal = (unit_vector(hit_point - sphere.center) + 1.0f) * 0.5f;
+      return normal;
+    }
+  }
   return (1.0 - a) * Color(1.0, 1.0, 1.0) + a * Color(0.5, 0.7, 1.0);
 }
 

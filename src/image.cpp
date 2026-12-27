@@ -27,7 +27,7 @@ static uint8_t LinearToSRGB8(float value) {
   value = std::clamp(value, 0.0f, 1.0f);
 
   // Gamma correction
-  value = std::pow(value, 1.0f / 2.2f);
+  // value = std::pow(value, 1.0f / 2.2f);
 
   value *= 255.999f;
 
