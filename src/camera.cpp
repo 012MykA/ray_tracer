@@ -55,7 +55,7 @@ Color Camera::SkyColor(const Ray& r) const {
 
 Color Camera::RayColor(const Ray& r, const Hittable& world) const {
   HitRecord hit_rec;
-  if (world.Hit(r, m_RayTmin, m_RayTmax, hit_rec)) {
+  if (world.Hit(r, m_RayT, hit_rec)) {
     return (hit_rec.normal + 1.0f) * 0.5f;
   }
   return SkyColor(r);

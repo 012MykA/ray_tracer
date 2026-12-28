@@ -3,8 +3,7 @@
 Sphere::Sphere(Point3 center, float radius)
     : m_Center(center), m_Radius(radius) {}
 
-bool Sphere::Hit(const Ray& ray, float ray_tmin, float ray_tmax,
-                 HitRecord& rec) const {
+bool Sphere::Hit(const Ray& ray, Interval ray_t, HitRecord& rec) const {
   Vec3 oc = m_Center - ray.origin;
 
   float a = ray.direction.length_squared();
@@ -18,9 +17,9 @@ bool Sphere::Hit(const Ray& ray, float ray_tmin, float ray_tmax,
   float dsqrt = std::sqrt(discr);
 
   float root = (half_b - dsqrt) / a;
-  if (root <= ray_tmin || root >= ray_tmax) {
+  if (!ray_t.Surrounds(root)) {
     root = (half_b + dsqrt) / a;
-    if (root <= ray_tmin || root >= ray_tmax) {
+    if (!ray_t.Surrounds(root)) {
       return false;
     }
   }

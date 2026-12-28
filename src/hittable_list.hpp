@@ -12,6 +12,5 @@ class HittableList final : public Hittable {
   void Add(std::shared_ptr<Hittable> obj) { objects.push_back(std::move(obj)); }
   void Clear() { objects.clear(); }
 
-  bool Hit(const Ray& ray, float ray_tmin, float ray_tmax,
-           HitRecord& rec) const;
+  bool Hit(const Ray& ray, Interval ray_t, HitRecord& rec) const;
 };

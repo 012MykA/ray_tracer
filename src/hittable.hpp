@@ -1,5 +1,6 @@
 #pragma once
 
+#include "interval.hpp"
 #include "ray.hpp"
 
 struct HitRecord {
@@ -15,6 +16,5 @@ class Hittable {
  public:
   virtual ~Hittable() = default;
 
-  virtual bool Hit(const Ray& ray, float ray_tmin, float ray_tmax,
-                   HitRecord& rec) const = 0;
+  virtual bool Hit(const Ray& ray, Interval ray_t, HitRecord& rec) const = 0;
 };

@@ -27,6 +27,5 @@ class Camera {
   Vec3 m_PixelDeltaV;
   Point3 m_Pixel00Loc;
 
-  float m_RayTmin = 0;
-  float m_RayTmax = FLT_MAX;
+  Interval m_RayT{0, FLT_MAX};
 };
