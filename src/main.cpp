@@ -1,6 +1,7 @@
 #include "camera.hpp"
 #include "hittable_list.hpp"
 #include "sphere.hpp"
+#include "utils.hpp"
 
 int main() {
   float aspect_ratio = 16.0f / 9.0f;

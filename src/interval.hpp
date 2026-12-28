@@ -11,7 +11,7 @@ struct Interval {
 
   float Size() const { return max - min; }
 
-  bool Contains(float value) const { return min <= value && value <= max; }
+  bool Contains(float x) const { return min <= x && x <= max; }
 
-  bool Surrounds(float value) const { return min < value && value < max; }
+  bool Surrounds(float x) const { return min < x && x < max; }
 };
