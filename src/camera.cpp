@@ -71,11 +71,11 @@ Color Camera::TraceRay(const Ray& r, const Hittable& world,
     return Color(0.0f);
   }
 
-  HitRecord hit_rec;
-  if (world.Hit(r, m_RayT, hit_rec)) {
-    Vec3 direction = random_unit_vec3_on_hemisphere(hit_rec.normal);
-    Ray ray{hit_rec.p, direction};
-    return 0.5f * TraceRay(ray, world, depth - 1);
+  HitRecord rec;
+  if (world.Hit(r, m_RayT, rec)) {
+    Vec3 direction = rec.normal + random_unit_vec3();
+    Ray ray{rec.p, direction};
+    return 0.1f * TraceRay(ray, world, depth - 1);
   }
   return SkyColor(r);
 }
