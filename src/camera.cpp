@@ -1,10 +1,18 @@
 #include "camera.hpp"
 
+#include <algorithm>
 #include <cassert>
+#include <execution>
+#include <format>
 #include <iostream>
+#include <ranges>
+#include <thread>
 
 #include "material.hpp"
+#include "timer.hpp"
 #include "utils.hpp"
+
+#define SHOW_RENDER_PROGRESS 1
 
 Camera::Camera(uint32_t image_width, uint32_t image_height)
     : m_ImageWidth(image_width), m_ImageHeight(image_height) {
@@ -25,15 +33,32 @@ Camera::Camera(uint32_t image_width, uint32_t image_height)
                                viewport_u / 2 - viewport_v / 2;
 
   m_Pixel00Loc = viewport_upper_left + 0.5f * (m_PixelDeltaU + m_PixelDeltaV);
-
-  std::cout << "[Camera] Resolution: " << m_ImageWidth << 'x' << m_ImageHeight
-            << std::endl;
 }
 
 Image Camera::Render(const Hittable& world) const {
+  const float img_size =
+      m_ImageWidth * m_ImageHeight * sizeof(Color) / 1024.0f / 1024.0f;
+  std::cout << std::format("[Image] {}x{}, {:.1f} Mb", m_ImageWidth,
+                           m_ImageHeight, img_size)
+            << std::endl;
+
+  for (size_t i = 5; i-- > 0;) {
+    std::cout << "\r[Camera] Render will start in " << i + 1 << std::flush;
+    std::this_thread::sleep_for(std::chrono::seconds(1));
+  }
+  std::cout << "\r                                " << std::flush;
+
   Image result{m_ImageWidth, m_ImageHeight};
 
-  for (uint32_t y = 0; y < m_ImageHeight; ++y) {
+#if SHOW_RENDER_PROGRESS
+  uint32_t progress{0};
+  std::mutex cmd_mtx;
+#endif
+
+  Timer render_timer;
+
+  auto y_it = std::views::iota(0u, m_ImageHeight);
+  std::for_each(std::execution::par, y_it.begin(), y_it.end(), [&](uint32_t y) {
     for (uint32_t x = 0; x < m_ImageWidth; ++x) {
       Color pixel_color;
       for (uint32_t sample = 0; sample < m_SamplesPerPixel; ++sample) {
@@ -41,9 +66,21 @@ Image Camera::Render(const Hittable& world) const {
       }
       result.SetPixel(x, y, pixel_color / m_SamplesPerPixel);
     }
-    std::cout << "\r[Camera] Rendering: " << (y + 1) * 100 / m_ImageHeight
+#if SHOW_RENDER_PROGRESS
+    std::lock_guard<std::mutex> lock(cmd_mtx);
+    progress++;
+    std::cout << "\r[Camera] Rendering: " << progress * 100 / m_ImageHeight
               << '%' << std::flush;
+#endif
+  });
+
+  std::cout << "\r[Camera] Rendered in ";
+  if (float elapsed = render_timer.ElapsedMilliseconds(); elapsed < 1000.0f) {
+    std::cout << elapsed << "ms";
+  } else {
+    std::cout << render_timer.ElapsedSeconds() << "s";
   }
+  std::cout << std::endl;
 
   return result;
 }
