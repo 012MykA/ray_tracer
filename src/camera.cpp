@@ -36,22 +36,14 @@ Image Camera::Render(const Hittable& world) const {
 
   for (uint32_t y = 0; y < m_ImageHeight; ++y) {
     for (uint32_t x = 0; x < m_ImageWidth; ++x) {
-      Color color;
+      Color pixel_color;
       for (uint32_t sample = 0; sample < m_SamplesPerPixel; ++sample) {
-        Point3 pixel_center =
-            m_Pixel00Loc +
-            (static_cast<float>(x) + rnd_flt(-0.5f, 0.5f)) * m_PixelDeltaU +
-            (static_cast<float>(y) + rnd_flt(-0.5f, 0.5f)) * m_PixelDeltaV;
-        Vec3 dir = pixel_center - m_CameraCenter;
-        Ray ray{m_CameraCenter, dir};
-
-        color += RayColor(ray, world);
+        pixel_color += RayColor(GetRay(x, y), world);
       }
-      color /= m_SamplesPerPixel;
-
-      result.SetPixel(x, y, color);
+      result.SetPixel(x, y, pixel_color / m_SamplesPerPixel);
     }
-    std::cout << "\rScanline " << y << '/' << m_ImageHeight << std::flush;
+    std::cout << "\r[Camera] Rendering: " << y * 100 / m_ImageHeight << '%'
+              << std::flush;
   }
 
   return result;
@@ -74,4 +66,19 @@ Color Camera::RayColor(const Ray& r, const Hittable& world) const {
     return (hit_rec.normal + 1.0f) * 0.5f;
   }
   return SkyColor(r);
+}
+
+Ray Camera::GetRay(uint32_t x, uint32_t y) const {
+  Vec3 offset = SampleSquare();
+  Point3 pixel_sample = m_Pixel00Loc + (x + offset.x) * m_PixelDeltaU +
+                        (y + offset.y) * m_PixelDeltaV;
+
+  Point3 origin = m_CameraCenter;
+  Vec3 direction = pixel_sample - origin;
+
+  return Ray{origin, direction};
+}
+
+Vec3 Camera::SampleSquare() const {
+  return Vec3(random_float() - 0.5f, random_float() - 0.5f, 0.0f);
 }

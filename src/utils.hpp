@@ -8,5 +8,5 @@ inline float radians(float degrees) { return degrees * PI / 180.0f; }
 
 inline float degrees(float radians) { return radians * 180.0f / PI; }
 
-// random float in [min, max]
-float rnd_flt(float min = 0.0f, float max = 1.0f);
+// Random float in [min, max] range
+float random_float(float min = 0.0f, float max = 1.0f);

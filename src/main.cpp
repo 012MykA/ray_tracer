@@ -7,7 +7,7 @@ int main() {
   uint32_t image_height = 1080;
 
   Camera cam{aspect_ratio, image_height};
-  cam.SetSampleCount(10);
+  cam.SetSampleCount(5);
 
   HittableList world;
   world.Add(std::make_shared<Sphere>(Point3{0, 0, -1}, 0.5f));

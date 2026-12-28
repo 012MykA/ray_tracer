@@ -18,6 +18,9 @@ class Camera {
   Color SkyColor(const Ray& r) const;
   Color RayColor(const Ray& r, const Hittable& world) const;
 
+  Ray GetRay(uint32_t x, uint32_t y) const;
+  Vec3 SampleSquare() const;
+
  private:
   float m_AspectRatio;
   uint32_t m_ImageHeight;
