@@ -8,6 +8,7 @@
 namespace {
 constexpr float aspect_ratio = 16.0f / 9.0f;
 constexpr uint32_t image_height = 1080;
+constexpr auto image_width = static_cast<uint32_t>(image_height * aspect_ratio);
 }  // namespace
 
 int main() {
@@ -25,7 +26,7 @@ int main() {
   world.Add(std::make_shared<Sphere>(Point3(-1, 0, -1), 0.5f, material_left));
   world.Add(std::make_shared<Sphere>(Point3(1, 0, -1), 0.5f, material_right));
 
-  Camera cam{aspect_ratio, image_height};
+  Camera cam{image_width, image_height};
 
   Image img = cam.Render(world);
   img.Save("result.png");

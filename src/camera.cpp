@@ -6,10 +6,8 @@
 #include "material.hpp"
 #include "utils.hpp"
 
-Camera::Camera(float aspect_ratio, uint32_t image_height)
-    : m_AspectRatio{aspect_ratio}, m_ImageHeight{image_height} {
-  m_ImageWidth = image_height * aspect_ratio;
-
+Camera::Camera(uint32_t image_width, uint32_t image_height)
+    : m_ImageWidth(image_width), m_ImageHeight(image_height) {
   m_FocalLength = {1.0f};
   m_CameraCenter = {0, 0, 0};
 
@@ -43,8 +41,8 @@ Image Camera::Render(const Hittable& world) const {
       }
       result.SetPixel(x, y, pixel_color / m_SamplesPerPixel);
     }
-    std::cout << "\r[Camera] Rendering: " << y * 100 / m_ImageHeight << '%'
-              << std::flush;
+    std::cout << "\r[Camera] Rendering: " << (y + 1) * 100 / m_ImageHeight
+              << '%' << std::flush;
   }
 
   return result;

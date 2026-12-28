@@ -8,7 +8,7 @@
 
 class Camera {
  public:
-  Camera(float aspect_ratio, uint32_t image_height);
+  Camera(uint32_t image_width, uint32_t image_height);
 
   Image Render(const Hittable& world) const;
 
@@ -23,7 +23,6 @@ class Camera {
   Vec3 SampleSquare() const;
 
  private:
-  float m_AspectRatio;
   uint32_t m_ImageHeight;
   uint32_t m_ImageWidth;
 
@@ -35,6 +34,6 @@ class Camera {
 
   Interval m_RayT{0.001f, std::numeric_limits<float>::max()};
 
-  uint32_t m_SamplesPerPixel = 10;
+  uint32_t m_SamplesPerPixel = 30;
   uint32_t m_MaxDepth = 50;
 };
