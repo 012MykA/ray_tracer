@@ -12,6 +12,8 @@ class Camera {
 
   Image Render(const Hittable& world) const;
 
+  void SetSampleCount(uint32_t samples);
+
  private:
   Color SkyColor(const Ray& r) const;
   Color RayColor(const Ray& r, const Hittable& world) const;
@@ -28,4 +30,6 @@ class Camera {
   Point3 m_Pixel00Loc;
 
   Interval m_RayT{0, std::numeric_limits<float>::max()};
+
+  uint32_t m_SamplesPerPixel = 1;
 };

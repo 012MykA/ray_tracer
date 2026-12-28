@@ -1,6 +1,9 @@
 #include "camera.hpp"
 
+#include <cassert>
 #include <iostream>
+
+#include "utils.hpp"
 
 Camera::Camera(float aspect_ratio, uint32_t image_height)
     : m_AspectRatio{aspect_ratio}, m_ImageHeight{image_height} {
@@ -33,18 +36,30 @@ Image Camera::Render(const Hittable& world) const {
 
   for (uint32_t y = 0; y < m_ImageHeight; ++y) {
     for (uint32_t x = 0; x < m_ImageWidth; ++x) {
-      Point3 pixel_center = m_Pixel00Loc +
-                            static_cast<float>(x) * m_PixelDeltaU +
-                            static_cast<float>(y) * m_PixelDeltaV;
-      Vec3 dir = pixel_center - m_CameraCenter;
-      Ray ray{m_CameraCenter, dir};
+      Color color;
+      for (uint32_t sample = 0; sample < m_SamplesPerPixel; ++sample) {
+        Point3 pixel_center =
+            m_Pixel00Loc +
+            (static_cast<float>(x) + rnd_flt(-0.5f, 0.5f)) * m_PixelDeltaU +
+            (static_cast<float>(y) + rnd_flt(-0.5f, 0.5f)) * m_PixelDeltaV;
+        Vec3 dir = pixel_center - m_CameraCenter;
+        Ray ray{m_CameraCenter, dir};
 
-      Color color = RayColor(ray, world);
+        color += RayColor(ray, world);
+      }
+      color /= m_SamplesPerPixel;
+
       result.SetPixel(x, y, color);
     }
+    std::cout << "\rScanline " << y << '/' << m_ImageHeight << std::flush;
   }
 
   return result;
+}
+
+void Camera::SetSampleCount(uint32_t samples) {
+  assert(samples >= 1);
+  m_SamplesPerPixel = std::max(1u, samples);
 }
 
 Color Camera::SkyColor(const Ray& r) const {
