@@ -1,0 +1,32 @@
+#pragma once
+
+#include <cstdint>
+
+#include "hittable.hpp"
+#include "image.hpp"
+#include "ray.hpp"
+
+class Camera {
+ public:
+  Camera(float aspect_ratio, uint32_t image_height);
+
+  Image Render(const Hittable& world) const;
+
+ private:
+  Color SkyColor(const Ray& r) const;
+  Color RayColor(const Ray& r, const Hittable& world) const;
+
+ private:
+  float m_AspectRatio;
+  uint32_t m_ImageHeight;
+  uint32_t m_ImageWidth;
+
+  float m_FocalLength;
+  Point3 m_CameraCenter;
+  Vec3 m_PixelDeltaU;
+  Vec3 m_PixelDeltaV;
+  Point3 m_Pixel00Loc;
+
+  float m_RayTmin = 0;
+  float m_RayTmax = FLT_MAX;
+};
