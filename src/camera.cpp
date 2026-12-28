@@ -38,7 +38,7 @@ Image Camera::Render(const Hittable& world) const {
     for (uint32_t x = 0; x < m_ImageWidth; ++x) {
       Color pixel_color;
       for (uint32_t sample = 0; sample < m_SamplesPerPixel; ++sample) {
-        pixel_color += RayColor(GetRay(x, y), world);
+        pixel_color += TraceRay(GetRay(x, y), world, m_MaxDepth);
       }
       result.SetPixel(x, y, pixel_color / m_SamplesPerPixel);
     }
@@ -54,16 +54,28 @@ void Camera::SetSampleCount(uint32_t samples) {
   m_SamplesPerPixel = std::max(1u, samples);
 }
 
+void Camera::SetMaxDepth(uint32_t depth) {
+  assert(depth >= 1);
+  m_MaxDepth = std::max(1u, depth);
+}
+
 Color Camera::SkyColor(const Ray& r) const {
   Vec3 unit_direction = unit_vector(r.direction);
   auto a = 0.5 * (unit_direction.y + 1.0);
   return (1.0 - a) * Color(1.0, 1.0, 1.0) + a * Color(0.5, 0.7, 1.0);
 }
 
-Color Camera::RayColor(const Ray& r, const Hittable& world) const {
+Color Camera::TraceRay(const Ray& r, const Hittable& world,
+                       uint32_t depth) const {
+  if (depth <= 0) {
+    return Color(0.0f);
+  }
+
   HitRecord hit_rec;
   if (world.Hit(r, m_RayT, hit_rec)) {
-    return (hit_rec.normal + 1.0f) * 0.5f;
+    Vec3 direction = random_unit_vec3_on_hemisphere(hit_rec.normal);
+    Ray ray{hit_rec.p, direction};
+    return 0.5f * TraceRay(ray, world, depth - 1);
   }
   return SkyColor(r);
 }

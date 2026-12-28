@@ -12,3 +12,25 @@ float random_float(float min, float max) {
   std::uniform_real_distribution<float> float_dist(min, max);
   return float_dist(gen);
 }
+
+Vec3 random_vec3(float min, float max) {
+  return Vec3{random_float(min, max), random_float(min, max),
+              random_float(min, max)};
+}
+
+Vec3 random_unit_vec3() {
+  do {
+    Vec3 v = random_vec3(-1.0f, 1.0f);
+    float lensq = v.length_squared();
+    if (1e-160 < lensq && lensq <= 1.0f) return v / std::sqrt(lensq);
+  } while (true);
+}
+
+Vec3 random_unit_vec3_on_hemisphere(const Vec3& normal) {
+  Vec3 unit_vec = random_unit_vec3();
+
+  if (dot(unit_vec, normal) > 0.0f) {
+    return unit_vec;
+  }
+  return -unit_vec;
+}
