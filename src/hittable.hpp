@@ -1,11 +1,16 @@
 #pragma once
 
+#include <memory>
+
 #include "interval.hpp"
 #include "ray.hpp"
+
+class Material;
 
 struct HitRecord {
   Point3 p;
   Vec3 normal;
+  const Material* mat;
   float t;
   bool front_face;
 

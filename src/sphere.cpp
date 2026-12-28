@@ -1,7 +1,7 @@
 #include "sphere.hpp"
 
-Sphere::Sphere(Point3 center, float radius)
-    : m_Center(center), m_Radius(radius) {}
+Sphere::Sphere(Point3 center, float radius, std::shared_ptr<Material> mat)
+    : m_Center(center), m_Radius(radius), m_Mat(std::move(mat)) {}
 
 bool Sphere::Hit(const Ray& ray, Interval ray_t, HitRecord& rec) const {
   Vec3 oc = m_Center - ray.origin;
@@ -27,6 +27,7 @@ bool Sphere::Hit(const Ray& ray, Interval ray_t, HitRecord& rec) const {
   rec.t = root;
   rec.p = ray.at(rec.t);
   rec.set_face_normal(ray, ((rec.p - m_Center) / m_Radius));
+  rec.mat = m_Mat.get();
 
   return true;
 }

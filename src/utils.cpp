@@ -22,7 +22,7 @@ Vec3 random_unit_vec3() {
   do {
     Vec3 v = random_vec3(-1.0f, 1.0f);
     float lensq = v.length_squared();
-    if (1e-160 < lensq && lensq <= 1.0f) return v / std::sqrt(lensq);
+    if (1e-20 < lensq && lensq <= 1.0f) return v / std::sqrt(lensq);
   } while (true);
 }
 

@@ -14,6 +14,9 @@ add_executable(ray_tracer
     src/hittable_list.cpp
     src/camera.cpp
     src/utils.cpp
+    src/material.cpp
+    src/lambertian.cpp
+    src/metal.cpp
 )
 
 target_link_libraries(ray_tracer PUBLIC glfw)

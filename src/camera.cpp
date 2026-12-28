@@ -3,6 +3,7 @@
 #include <cassert>
 #include <iostream>
 
+#include "material.hpp"
 #include "utils.hpp"
 
 Camera::Camera(float aspect_ratio, uint32_t image_height)
@@ -60,24 +61,27 @@ void Camera::SetMaxDepth(uint32_t depth) {
 }
 
 Color Camera::SkyColor(const Ray& r) const {
-  Vec3 unit_direction = unit_vector(r.direction);
+  Vec3 unit_direction = normalize(r.direction);
   auto a = 0.5 * (unit_direction.y + 1.0);
   return (1.0 - a) * Color(1.0, 1.0, 1.0) + a * Color(0.5, 0.7, 1.0);
 }
 
-Color Camera::TraceRay(const Ray& r, const Hittable& world,
+Color Camera::TraceRay(const Ray& ray, const Hittable& world,
                        uint32_t depth) const {
   if (depth <= 0) {
     return Color(0.0f);
   }
 
   HitRecord rec;
-  if (world.Hit(r, m_RayT, rec)) {
-    Vec3 direction = rec.normal + random_unit_vec3();
-    Ray ray{rec.p, direction};
-    return 0.1f * TraceRay(ray, world, depth - 1);
+  if (world.Hit(ray, m_RayT, rec)) {
+    Ray scattered;
+    Color attenuation;
+    if (rec.mat->Scatter(ray, rec, attenuation, scattered)) {
+      return attenuation * TraceRay(scattered, world, depth - 1);
+    }
+    return Color(0.0f);
   }
-  return SkyColor(r);
+  return SkyColor(ray);
 }
 
 Ray Camera::GetRay(uint32_t x, uint32_t y) const {

@@ -30,16 +30,16 @@ struct Vec3 {
   float& operator[](int i) { return data[i]; }
 
   Vec3& operator+=(const Vec3& v) {
-    data[0] += v.data[0];
-    data[1] += v.data[1];
-    data[2] += v.data[2];
+    this->x += v.x;
+    this->y += v.y;
+    this->z += v.z;
     return *this;
   }
 
   Vec3& operator*=(float scalar) {
-    data[0] *= scalar;
-    data[1] *= scalar;
-    data[2] *= scalar;
+    this->x *= scalar;
+    this->y *= scalar;
+    this->z *= scalar;
     return *this;
   }
 
@@ -48,6 +48,11 @@ struct Vec3 {
   float length_squared() const { return x * x + y * y + z * z; }
 
   float length() const { return std::sqrt(length_squared()); }
+
+  bool near_zero() const {
+    float s = 1e-8;
+    return (std::fabs(x) < s) && (std::fabs(y) < s) && (std::fabs(z) < s);
+  }
 
   std::string repr() const { return std::format("Vec3({}; {}; {})", x, y, z); }
 };
@@ -78,8 +83,12 @@ inline Vec3 operator*(const Vec3& v, float scalar) { return scalar * v; }
 
 inline Vec3 operator/(const Vec3& v, float scalar) { return (1 / scalar) * v; }
 
-inline Vec3 unit_vector(const Vec3& v) { return v / v.length(); }
+inline Vec3 normalize(const Vec3& v) { return v / v.length(); }
 
 inline float dot(const Vec3& a, const Vec3& b) {
   return a.x * b.x + a.y * b.y + a.z * b.z;
+}
+
+inline Vec3 reflect(const Vec3& v, const Vec3& n) {
+  return v - 2.0f * dot(v, n) * n;
 }

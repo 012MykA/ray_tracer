@@ -3,7 +3,7 @@
 #include <limits>
 
 struct Interval {
-  float min = std::numeric_limits<float>::min();
+  float min = -std::numeric_limits<float>::max();
   float max = std::numeric_limits<float>::max();
 
   Interval() = default;

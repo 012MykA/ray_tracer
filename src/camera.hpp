@@ -17,7 +17,7 @@ class Camera {
 
  private:
   Color SkyColor(const Ray& r) const;
-  Color TraceRay(const Ray& r, const Hittable& world, uint32_t depth) const;
+  Color TraceRay(const Ray& ray, const Hittable& world, uint32_t depth) const;
 
   Ray GetRay(uint32_t x, uint32_t y) const;
   Vec3 SampleSquare() const;
@@ -35,6 +35,6 @@ class Camera {
 
   Interval m_RayT{0.001f, std::numeric_limits<float>::max()};
 
-  uint32_t m_SamplesPerPixel = 15;
+  uint32_t m_SamplesPerPixel = 10;
   uint32_t m_MaxDepth = 50;
 };
