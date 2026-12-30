@@ -41,7 +41,7 @@ void Image::SetPixel(uint32_t x, uint32_t y, const Color& color) {
 void Image::Save(const std::filesystem::path& filename) const {
   assert(m_Width != 0 && m_Height != 0);
 
-  std::cout << "\r[Image] Saving..." << filename.string() << std::flush;
+  std::cout << "\r[Image] Saving... " << filename.string() << std::flush;
 
   int save_status = 0;
   constexpr uint32_t channels = 3;
