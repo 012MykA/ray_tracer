@@ -34,6 +34,6 @@ class Camera {
 
   Interval m_RayT{0.001f, std::numeric_limits<float>::max()};
 
-  uint32_t m_SamplesPerPixel = 30;
-  uint32_t m_MaxDepth = 50;
+  uint32_t m_SamplesPerPixel = 500;
+  uint32_t m_MaxDepth = 100;
 };

@@ -14,5 +14,5 @@ bool Metal::Scatter(const Ray& r_in, const HitRecord& rec, Color& attenuation,
   scattered.direction = scattered_dir;
   attenuation = m_Albedo;
 
-  return true;
+  return dot(scattered.direction, rec.normal) > 0.0f;
 }

@@ -51,7 +51,7 @@ struct Vec3 {
 
   bool near_zero() const {
     float s = 1e-8;
-    return (std::fabs(x) < s) && (std::fabs(y) < s) && (std::fabs(z) < s);
+    return (std::abs(x) < s) && (std::abs(y) < s) && (std::abs(z) < s);
   }
 
   std::string repr() const { return std::format("Vec3({}; {}; {})", x, y, z); }
@@ -91,4 +91,12 @@ inline float dot(const Vec3& a, const Vec3& b) {
 
 inline Vec3 reflect(const Vec3& v, const Vec3& n) {
   return v - 2.0f * dot(v, n) * n;
+}
+
+inline Vec3 refract(const Vec3& uv, const Vec3& n, float etai_over_etat) {
+  float cos_theta = std::min(dot(-uv, n), 1.0f);
+  Vec3 r_out_perp = etai_over_etat * (uv + cos_theta * n);
+  Vec3 r_out_parallel =
+      -std::sqrt(std::abs(1.0f - r_out_perp.length_squared())) * n;
+  return r_out_perp + r_out_parallel;
 }

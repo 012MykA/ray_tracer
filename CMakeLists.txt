@@ -17,6 +17,7 @@ add_executable(ray_tracer
     src/material.cpp
     src/lambertian.cpp
     src/metal.cpp
+    src/dielectric.cpp
 )
 
 target_link_libraries(ray_tracer PUBLIC glfw)
