@@ -1,3 +1,9 @@
 {
-    "editor.tabSize": 2
+    "editor.tabSize": 2,
+    "C_Cpp.default.cppStandard": "c++23",
+    "C_Cpp.clang_format_style": "Google",
+    "editor.formatOnSave": true,
+    "cmake.debugConfig": {
+        "cwd": "${workspaceFolder}",
+    },
 }
