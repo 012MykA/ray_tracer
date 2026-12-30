@@ -42,11 +42,13 @@ Image Camera::Render(const Hittable& world) const {
                            m_ImageHeight, img_size)
             << std::endl;
 
-  for (size_t i = 5; i-- > 0;) {
+#if CAMERA_RENDER_COUNDOWN
+  for (size_t i = CAMERA_RENDER_COUNDOWN; i-- > 0;) {
     std::cout << "\r[Camera] Render will start in " << i + 1 << std::flush;
     std::this_thread::sleep_for(std::chrono::seconds(1));
   }
   std::cout << "\r                                " << std::flush;
+#endif
 
   Image result{m_ImageWidth, m_ImageHeight};
 
