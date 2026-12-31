@@ -7,6 +7,7 @@
 #include <string>
 
 #include "dielectric.hpp"
+#include "emissive.hpp"
 #include "lambertian.hpp"
 #include "metal.hpp"
 #include "sphere.hpp"
@@ -19,6 +20,17 @@ inline void from_json(const nlohmann::json& j, Vec3& v) {
   v.z = j.at(2).get<float>();
 }
 
+enum class MaterialType { Lambertian, Metal, Dielectric, Emissive, Unknown };
+
+NLOHMANN_JSON_SERIALIZE_ENUM(MaterialType,
+                             {
+                                 {MaterialType::Unknown, nullptr},
+                                 {MaterialType::Lambertian, "lambertian"},
+                                 {MaterialType::Metal, "metal"},
+                                 {MaterialType::Dielectric, "dielectric"},
+                                 {MaterialType::Emissive, "emissive"},
+                             })
+
 bool ParseScene(const std::filesystem::path& filename, HittableList& world) {
   try {
     std::ifstream f(filename);
@@ -27,18 +39,34 @@ bool ParseScene(const std::filesystem::path& filename, HittableList& world) {
     std::map<std::string, std::shared_ptr<Material>> mat_map;
     for (const auto& item : data.at("materials")) {
       std::string name = item.at("name");
-      std::string type = item.at("type");
+      MaterialType type = item.at("type");
 
-      if (type == "lambertian") {
-        Color albedo = item.at("albedo");
-        mat_map[name] = std::make_shared<Lambertian>(albedo);
-      } else if (type == "metal") {
-        Color albedo = item.at("albedo");
-        float fuzz = item.value("fuzz", 0.0f);
-        mat_map[name] = std::make_shared<Metal>(albedo, fuzz);
-      } else if (type == "dielectric") {
-        float ior = item.at("ior");
-        mat_map[name] = std::make_shared<Dielectric>(ior);
+      switch (type) {
+        case MaterialType::Lambertian: {
+          Color albedo = item.at("albedo");
+          mat_map[name] = std::make_shared<Lambertian>(albedo);
+          break;
+        }
+        case MaterialType::Metal: {
+          Color albedo = item.at("albedo");
+          float fuzz = item.value("fuzz", 0.0f);
+          mat_map[name] = std::make_shared<Metal>(albedo, fuzz);
+          break;
+        }
+        case MaterialType::Dielectric: {
+          float ior = item.at("ior");
+          mat_map[name] = std::make_shared<Dielectric>(ior);
+          break;
+        }
+        case MaterialType::Emissive: {
+          Color color = item.at("color");
+          mat_map[name] = std::make_shared<Emissive>(color);
+          break;
+        }
+        default: {
+          std::cout << "[Parser] Unknown material type: " << item.at("type")
+                    << std::endl;
+        }
       }
     }
 
@@ -53,7 +81,7 @@ bool ParseScene(const std::filesystem::path& filename, HittableList& world) {
       }
     }
   } catch (const std::exception& e) {
-    std::cout << "Parse error: " << e.what() << std::endl;
+    std::cout << "[Parser] Error: " << e.what() << std::endl;
     return false;
   }
 
@@ -77,7 +105,7 @@ bool ParseCamera(const std::filesystem::path& filename, Camera& cam) {
     cam.max_depth = data.value("max_depth", cam.max_depth);
 
   } catch (const std::exception& e) {
-    std::cout << "Parse error: " << e.what() << std::endl;
+    std::cout << "[Parser] Error: " << e.what() << std::endl;
     return false;
   }
 

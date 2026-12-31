@@ -1,5 +1,6 @@
 #include "camera.hpp"
 #include "dielectric.hpp"
+#include "emissive.hpp"
 #include "hittable_list.hpp"
 #include "lambertian.hpp"
 #include "material.hpp"
@@ -21,6 +22,11 @@ int main(int argc, char const* argv[]) {
   Camera cam;
   ParseCamera("config/camera.json", cam);
 
+  const char* output = "result.png";
+  if (argc > 1) {
+    output = argv[1];
+  }
+
   Image img = cam.Render(world);
-  img.Save("result.png");
+  img.Save(output);
 }

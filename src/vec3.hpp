@@ -54,7 +54,9 @@ struct Vec3 {
     return (std::abs(x) < s) && (std::abs(y) < s) && (std::abs(z) < s);
   }
 
-  std::string repr() const { return std::format("Vec3({}; {}; {})", x, y, z); }
+  std::string repr() const {
+    return std::format("[{:.3f}, {:.3f}, {:.3f}]", x, y, z);
+  }
 };
 
 inline Vec3 operator+(const Vec3& a, const Vec3& b) {

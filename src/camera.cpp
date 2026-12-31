@@ -18,18 +18,24 @@
 Image Camera::Render(const Hittable& world) {
   Init();
 
-  const float img_size =
-      image_width * image_height * sizeof(Color) / 1024.0f / 1024.0f;
-  std::cout << std::format("[Camera] {}x{}, {:.1f} Mb", image_width,
-                           image_height, img_size)
-            << std::endl;
+  const float img_size_mb =
+      (image_width * image_height * sizeof(Color)) / (1024.0f * 1024.0f);
+
+  std::cout << std::format(
+      "[Camera] Render Settings:\n"
+      "  Resolution : {}x{} ({:.2f} MB)\n"
+      "  Samples    : {} spp | Max Depth: {}\n"
+      "  FOV        : {:.1f} deg\n"
+      "  Look From  : {} -> Look At: {}\n",
+      image_width, image_height, img_size_mb, samples_per_pixel, max_depth, fov,
+      look_from.repr(), look_at.repr());
 
 #if CAMERA_RENDER_COUNDOWN
   for (size_t i = CAMERA_RENDER_COUNDOWN; i-- > 0;) {
     std::cout << "\r[Camera] Render will start in " << i + 1 << std::flush;
     std::this_thread::sleep_for(std::chrono::seconds(1));
   }
-  std::cout << "\r                                " << std::flush;
+  std::cout << "\r                                 " << std::flush;
 #endif
 
   Image result{image_width, image_height};
@@ -53,11 +59,22 @@ Image Camera::Render(const Hittable& world) {
 #if SHOW_RENDER_PROGRESS
     std::lock_guard<std::mutex> lock(cmd_mtx);
     progress++;
-    std::cout << "\r[Camera] Rendering: " << progress * 100 / image_height
-              << '%' << std::flush;
+
+    float elapsed_sec = render_timer.ElapsedSeconds();
+    float time_per_row = elapsed_sec / progress;
+    int eta_sec = static_cast<int>(time_per_row * (image_height - progress));
+
+    int mins = eta_sec / 60;
+    int secs = eta_sec % 60;
+
+    std::cout << std::format(
+                     "\r[Camera] Rendering: {}% | ETA: {:02d}:{:02d}    ",
+                     progress * 100 / image_height, mins, secs)
+              << std::flush;
 #endif
   });
 
+  std::cout << "\r                                            " << std::flush;
   std::cout << "\r[Camera] Rendered in ";
   if (float elapsed = render_timer.ElapsedMilliseconds(); elapsed < 1000.0f) {
     std::cout << elapsed << "ms";
@@ -96,9 +113,11 @@ void Camera::Init() {
 }
 
 Color Camera::SkyColor(const Ray& r) const {
-  Vec3 unit_direction = normalize(r.direction);
-  auto a = 0.5 * (unit_direction.y + 1.0);
-  return (1.0 - a) * Color(1.0, 1.0, 1.0) + a * Color(0.5, 0.7, 1.0);
+  // Vec3 unit_direction = normalize(r.direction);
+  // auto a = 0.5 * (unit_direction.y + 1.0);
+  // return (1.0 - a) * Color(1.0, 1.0, 1.0) + a * Color(0.5, 0.7, 1.0);
+
+  return Color(0.05f);
 }
 
 Color Camera::TraceRay(const Ray& ray, const Hittable& world,
@@ -112,11 +131,12 @@ Color Camera::TraceRay(const Ray& ray, const Hittable& world,
     Ray scattered;
     scattered.ior_stack = ray.ior_stack;
 
+    Color emitted = rec.mat->Emitted();
     Color attenuation;
     if (rec.mat->Scatter(ray, rec, attenuation, scattered)) {
-      return attenuation * TraceRay(scattered, world, depth - 1);
+      return emitted + attenuation * TraceRay(scattered, world, depth - 1);
     }
-    return Color(0.0f);
+    return emitted;
   }
   return SkyColor(ray);
 }

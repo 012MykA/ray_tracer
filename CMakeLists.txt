@@ -19,6 +19,7 @@ add_executable(ray_tracer
     src/metal.cpp
     src/dielectric.cpp
     src/scene_parser.cpp
+    src/emissive.cpp
 )
 
 target_link_libraries(ray_tracer PUBLIC nlohmann_json::nlohmann_json)

@@ -8,4 +8,6 @@ class Material {
 
   virtual bool Scatter(const Ray& r_in, const HitRecord& rec,
                        Color& attenuation, Ray& scattered) const;
+
+  virtual Color Emitted() const;
 };
