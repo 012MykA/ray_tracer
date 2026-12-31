@@ -61,22 +61,21 @@ Image Camera::Render(const Hittable& world) const {
   Timer render_timer;
 
   auto y_it = std::views::iota(0u, m_ImageHeight);
-  std::for_each(
-      std::execution::par_unseq, y_it.begin(), y_it.end(), [&](uint32_t y) {
-        for (uint32_t x = 0; x < m_ImageWidth; ++x) {
-          Color pixel_color;
-          for (uint32_t sample = 0; sample < m_SamplesPerPixel; ++sample) {
-            pixel_color += TraceRay(GetRay(x, y), world, m_MaxDepth);
-          }
-          result.SetPixel(x, y, pixel_color / m_SamplesPerPixel);
-        }
+  std::for_each(std::execution::par, y_it.begin(), y_it.end(), [&](uint32_t y) {
+    for (uint32_t x = 0; x < m_ImageWidth; ++x) {
+      Color pixel_color;
+      for (uint32_t sample = 0; sample < m_SamplesPerPixel; ++sample) {
+        pixel_color += TraceRay(GetRay(x, y), world, m_MaxDepth);
+      }
+      result.SetPixel(x, y, pixel_color / m_SamplesPerPixel);
+    }
 #if SHOW_RENDER_PROGRESS
-        std::lock_guard<std::mutex> lock(cmd_mtx);
-        progress++;
-        std::cout << "\r[Camera] Rendering: " << progress * 100 / m_ImageHeight
-                  << '%' << std::flush;
+    std::lock_guard<std::mutex> lock(cmd_mtx);
+    progress++;
+    std::cout << "\r[Camera] Rendering: " << progress * 100 / m_ImageHeight
+              << '%' << std::flush;
 #endif
-      });
+  });
 
   std::cout << "\r[Camera] Rendered in ";
   if (float elapsed = render_timer.ElapsedMilliseconds(); elapsed < 1000.0f) {
@@ -114,6 +113,8 @@ Color Camera::TraceRay(const Ray& ray, const Hittable& world,
   HitRecord rec;
   if (world.Hit(ray, m_RayT, rec)) {
     Ray scattered;
+    scattered.ior_stack = ray.ior_stack;
+
     Color attenuation;
     if (rec.mat->Scatter(ray, rec, attenuation, scattered)) {
       return attenuation * TraceRay(scattered, world, depth - 1);

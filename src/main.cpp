@@ -30,7 +30,7 @@ int main() {
   HittableList world;
 
   try {
-    std::ifstream f("scene.json");
+    std::ifstream f("config/scene.json");
     json data = json::parse(f);
 
     std::map<std::string, std::shared_ptr<Material>> mat_map;

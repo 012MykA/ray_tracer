@@ -4,7 +4,7 @@
 
 class Dielectric : public Material {
  public:
-  Dielectric(float refraction_index);
+  Dielectric(float ior);
 
   bool Scatter(const Ray& r_in, const HitRecord& rec, Color& attenuation,
                Ray& scattered) const override;

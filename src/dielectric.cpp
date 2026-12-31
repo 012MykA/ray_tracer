@@ -2,26 +2,32 @@
 
 #include "utils.hpp"
 
-Dielectric::Dielectric(float refraction_index)
-    : m_RefractionIndex(refraction_index) {}
+Dielectric::Dielectric(float ior) : m_RefractionIndex(ior) {}
 
 bool Dielectric::Scatter(const Ray& r_in, const HitRecord& rec,
                          Color& attenuation, Ray& scattered) const {
   attenuation = Color(1.0f);
-  float ri = rec.front_face ? (1.0f / m_RefractionIndex) : m_RefractionIndex;
+
+  float from = r_in.ior_stack.Top();
+  float to = rec.front_face ? m_RefractionIndex : r_in.ior_stack.Below();
+  float ri = from / to;
 
   Vec3 unit_dir = normalize(r_in.direction);
   float cos_theta = std::min(dot(-unit_dir, rec.normal), 1.0f);
   float sin_theta = std::sqrt(1.0f - cos_theta * cos_theta);
 
-  bool cannot_refract = ri * sin_theta > 1.0f;
-  Vec3 direction;
-  if (cannot_refract || reflectance(cos_theta, ri) > random_float())
-    direction = reflect(unit_dir, rec.normal);
-  else
-    direction = refract(unit_dir, rec.normal, ri);
+  scattered.origin = rec.p;
 
-  scattered = Ray(rec.p, direction);
+  if (ri * sin_theta > 1.0f || reflectance(cos_theta, ri) > random_float()) {
+    scattered.direction = reflect(unit_dir, rec.normal);  // стек не меняется
+  } else {
+    scattered.direction = refract(unit_dir, rec.normal, ri);
+    if (rec.front_face)
+      scattered.ior_stack.Push(m_RefractionIndex);
+    else
+      scattered.ior_stack.Pop();
+  }
+
   return true;
 }
 
