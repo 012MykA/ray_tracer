@@ -4,6 +4,6 @@
   "look_from": [0, 0, 3],
   "look_at": [0, 0, 0],
   "fov": 45,
-  "samples_per_pixel": 30,
+  "samples_per_pixel": 100000,
   "max_depth": 100
 }
