@@ -1,0 +1,62 @@
+{
+  "materials": [
+    {
+      "name": "ground",
+      "type": "lambertian",
+      "albedo": [0.8, 0.8, 0.0]
+    },
+    {
+      "name": "center",
+      "type": "lambertian",
+      "albedo": [0.1, 0.2, 0.5]
+    },
+    {
+      "name": "glass",
+      "type": "dielectric",
+      "ior": 1.5
+    },
+    {
+      "name": "air",
+      "type": "dielectric",
+      "ior": 1.0
+    },
+    {
+      "name": "right",
+      "type": "metal",
+      "albedo": [0.8, 0.6, 0.2],
+      "fuzz": 1.0
+    }
+  ],
+  "objects": [
+    {
+      "type": "sphere",
+      "center": [0.0, -100.5, -1.5],
+      "radius": 100.0,
+      "material": "ground"
+    },
+    {
+      "type": "sphere",
+      "center": [0.0, 0.0, -1.7],
+      "radius": 0.5,
+      "material": "center"
+    },
+    {
+      "type": "sphere",
+      "center": [-1.0, 0.0, -1.5],
+      "radius": 0.5,
+      "material": "glass"
+    },
+    {
+      "type": "sphere",
+      "center": [-1.0, 0.0, -1.5],
+      "radius": 0.4,
+      "material": "air"
+    },
+    {
+      "type": "sphere",
+      "center": [1.0, 0.0, -1.5],
+      "radius": 0.5,
+      "material": "right"
+    }
+  ]
+}
