@@ -15,32 +15,13 @@
 
 #define SHOW_RENDER_PROGRESS 1
 
-Camera::Camera(uint32_t image_width, uint32_t image_height)
-    : m_ImageWidth(image_width), m_ImageHeight(image_height) {
-  m_FocalLength = {1.0f};
-  m_CameraCenter = {0, 0, 0};
+Image Camera::Render(const Hittable& world) {
+  Init();
 
-  float viewport_height = 2.0f;
-  float viewport_width =
-      viewport_height * (static_cast<float>(m_ImageWidth) / m_ImageHeight);
-
-  Vec3 viewport_u{viewport_width, 0, 0};
-  Vec3 viewport_v{0, -viewport_height, 0};
-
-  m_PixelDeltaU = viewport_u / m_ImageWidth;
-  m_PixelDeltaV = viewport_v / m_ImageHeight;
-
-  Point3 viewport_upper_left = m_CameraCenter - Vec3(0, 0, m_FocalLength) -
-                               viewport_u / 2 - viewport_v / 2;
-
-  m_Pixel00Loc = viewport_upper_left + 0.5f * (m_PixelDeltaU + m_PixelDeltaV);
-}
-
-Image Camera::Render(const Hittable& world) const {
   const float img_size =
-      m_ImageWidth * m_ImageHeight * sizeof(Color) / 1024.0f / 1024.0f;
-  std::cout << std::format("[Image] {}x{}, {:.1f} Mb", m_ImageWidth,
-                           m_ImageHeight, img_size)
+      image_width * image_height * sizeof(Color) / 1024.0f / 1024.0f;
+  std::cout << std::format("[Camera] {}x{}, {:.1f} Mb", image_width,
+                           image_height, img_size)
             << std::endl;
 
 #if CAMERA_RENDER_COUNDOWN
@@ -51,7 +32,7 @@ Image Camera::Render(const Hittable& world) const {
   std::cout << "\r                                " << std::flush;
 #endif
 
-  Image result{m_ImageWidth, m_ImageHeight};
+  Image result{image_width, image_height};
 
 #if SHOW_RENDER_PROGRESS
   uint32_t progress{0};
@@ -60,19 +41,19 @@ Image Camera::Render(const Hittable& world) const {
 
   Timer render_timer;
 
-  auto y_it = std::views::iota(0u, m_ImageHeight);
+  auto y_it = std::views::iota(0u, image_height);
   std::for_each(std::execution::par, y_it.begin(), y_it.end(), [&](uint32_t y) {
-    for (uint32_t x = 0; x < m_ImageWidth; ++x) {
+    for (uint32_t x = 0; x < image_width; ++x) {
       Color pixel_color;
-      for (uint32_t sample = 0; sample < m_SamplesPerPixel; ++sample) {
-        pixel_color += TraceRay(GetRay(x, y), world, m_MaxDepth);
+      for (uint32_t sample = 0; sample < samples_per_pixel; ++sample) {
+        pixel_color += TraceRay(GetRay(x, y), world, max_depth);
       }
-      result.SetPixel(x, y, pixel_color / m_SamplesPerPixel);
+      result.SetPixel(x, y, pixel_color / samples_per_pixel);
     }
 #if SHOW_RENDER_PROGRESS
     std::lock_guard<std::mutex> lock(cmd_mtx);
     progress++;
-    std::cout << "\r[Camera] Rendering: " << progress * 100 / m_ImageHeight
+    std::cout << "\r[Camera] Rendering: " << progress * 100 / image_height
               << '%' << std::flush;
 #endif
   });
@@ -88,14 +69,30 @@ Image Camera::Render(const Hittable& world) const {
   return result;
 }
 
-void Camera::SetSampleCount(uint32_t samples) {
-  assert(samples >= 1);
-  m_SamplesPerPixel = std::max(1u, samples);
-}
+void Camera::Init() {
+  m_CameraCenter = look_from;
 
-void Camera::SetMaxDepth(uint32_t depth) {
-  assert(depth >= 1);
-  m_MaxDepth = std::max(1u, depth);
+  float focal_length = (look_from - look_at).length();
+  float theta = radians(fov);
+  float h = std::tan(theta / 2);
+  float viewport_height = 2.0f * h * focal_length;
+  float viewport_width =
+      viewport_height * (static_cast<float>(image_width) / image_height);
+
+  w = normalize(look_from - look_at);
+  u = normalize(cross(up, w));
+  v = cross(w, u);
+
+  Vec3 viewport_u = viewport_width * u;
+  Vec3 viewport_v = viewport_height * -v;
+
+  m_PixelDeltaU = viewport_u / image_width;
+  m_PixelDeltaV = viewport_v / image_height;
+
+  Point3 viewport_upper_left =
+      m_CameraCenter - (focal_length * w) - viewport_u / 2 - viewport_v / 2;
+
+  m_Pixel00Loc = viewport_upper_left + 0.5f * (m_PixelDeltaU + m_PixelDeltaV);
 }
 
 Color Camera::SkyColor(const Ray& r) const {

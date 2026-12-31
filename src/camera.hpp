@@ -8,14 +8,25 @@
 
 class Camera {
  public:
-  Camera(uint32_t image_width, uint32_t image_height);
+  uint32_t image_width;
+  uint32_t image_height;
 
-  Image Render(const Hittable& world) const;
+  float fov = 90.0f;
+  Point3 look_from{0, 0, 1};
+  Point3 look_at{0, 0, 0};
+  Vec3 up{0, 1, 0};
 
-  void SetSampleCount(uint32_t samples);
-  void SetMaxDepth(uint32_t depth);
+  uint32_t samples_per_pixel = 10;
+  uint32_t max_depth = 10;
+
+ public:
+  Camera() = default;
+
+  Image Render(const Hittable& world);
 
  private:
+  void Init();
+
   Color SkyColor(const Ray& r) const;
   Color TraceRay(const Ray& ray, const Hittable& world, uint32_t depth) const;
 
@@ -23,17 +34,11 @@ class Camera {
   Vec3 SampleSquare() const;
 
  private:
-  uint32_t m_ImageHeight;
-  uint32_t m_ImageWidth;
-
-  float m_FocalLength;
-  Point3 m_CameraCenter;
+  Point3 m_CameraCenter{0, 0, 0};
   Vec3 m_PixelDeltaU;
   Vec3 m_PixelDeltaV;
   Point3 m_Pixel00Loc;
+  Vec3 u, v, w;
 
   Interval m_RayT{0.001f, std::numeric_limits<float>::max()};
-
-  uint32_t m_SamplesPerPixel = 100;
-  uint32_t m_MaxDepth = 50;
 };

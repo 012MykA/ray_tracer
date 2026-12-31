@@ -3,30 +3,42 @@
     { "name": "ground", "type": "lambertian", "albedo": [0.35, 0.35, 0.35] },
     { "name": "white", "type": "lambertian", "albedo": [0.8, 0.8, 0.8] },
     { "name": "glass", "type": "dielectric", "ior": 1.5 },
-    { "name": "metal", "type": "metal", "albedo": [0.8, 0.8, 0.8], "fuzz": 0.2 }
+    { "name": "air", "type": "dielectric", "ior": 1.0 },
+    {
+      "name": "metal",
+      "type": "metal",
+      "albedo": [0.8, 0.8, 0.8],
+      "fuzz": 0.05
+    }
   ],
   "objects": [
     {
       "type": "sphere",
-      "center": [0.0, -100.5, -1.1],
+      "center": [0, -100.5, 0],
       "radius": 100.0,
       "material": "ground"
     },
     {
       "type": "sphere",
-      "center": [-1.05, 0.0, -1.1],
+      "center": [-1.001, 0, 0],
       "radius": 0.5,
       "material": "white"
     },
     {
       "type": "sphere",
-      "center": [0.0, 0.0, -1.1],
+      "center": [0, 0.001, 0],
       "radius": 0.5,
       "material": "glass"
     },
     {
       "type": "sphere",
-      "center": [1.05, 0.0, -1.1],
+      "center": [0, 0.001, 0],
+      "radius": 0.4,
+      "material": "air"
+    },
+    {
+      "type": "sphere",
+      "center": [1.001, 0, 0],
       "radius": 0.5,
       "material": "metal"
     }
