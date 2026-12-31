@@ -1,9 +1,9 @@
 {
   "image_width": 1920,
   "image_height": 1080,
-  "look_from": [0, 0, 3],
+  "look_from": [-2, 1, 4],
   "look_at": [0, 0, 0],
   "fov": 45,
-  "samples_per_pixel": 100000,
+  "samples_per_pixel": 5000,
   "max_depth": 100
 }

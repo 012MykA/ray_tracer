@@ -59,8 +59,9 @@ bool ParseScene(const std::filesystem::path& filename, HittableList& world) {
           break;
         }
         case MaterialType::Emissive: {
-          Color color = item.at("color");
-          mat_map[name] = std::make_shared<Emissive>(color);
+          Color color = item.at("albedo");
+          float intensity = item.value("intensity", 1.0f);
+          mat_map[name] = std::make_shared<Emissive>(color, intensity);
           break;
         }
         default: {

@@ -2,17 +2,41 @@
   "materials": [
     { "name": "ground", "type": "lambertian", "albedo": [0.35, 0.35, 0.35] },
     { "name": "white", "type": "lambertian", "albedo": [0.8, 0.8, 0.8] },
-    { "name": "glass", "type": "dielectric", "ior": 1.5 },
-    { "name": "air", "type": "dielectric", "ior": 1.0 },
     {
       "name": "metal",
       "type": "metal",
       "albedo": [0.8, 0.8, 0.8],
       "fuzz": 0.05
     },
-    { "name": "red_light", "type": "emissive", "color": [100.0, 0.0, 0.0] },
-    { "name": "green_light", "type": "emissive", "color": [0.0, 100.0, 0.0] },
-    { "name": "blue_light", "type": "emissive", "color": [0.0, 0.0, 100.0] }
+
+    {
+      "name": "red_light",
+      "type": "emissive",
+      "albedo": [1.0, 0.0, 0.0],
+      "intensity": 5
+    },
+    {
+      "name": "green_light",
+      "type": "emissive",
+      "albedo": [0.0, 1.0, 0.0],
+      "intensity": 5
+    },
+    {
+      "name": "blue_light",
+      "type": "emissive",
+      "albedo": [0.0, 0.0, 1.0],
+      "intensity": 5
+    },
+    {
+      "name": "sun",
+      "type": "emissive",
+      "albedo": [1.0, 0.88, 0.75],
+      "intensity": 30
+    },
+
+    { "name": "glass", "type": "dielectric", "ior": 1.5 },
+    { "name": "water", "type": "dielectric", "ior": 1.333 },
+    { "name": "air", "type": "dielectric", "ior": 1.0 }
   ],
   "objects": [
     {
@@ -29,18 +53,6 @@
     },
     {
       "type": "sphere",
-      "center": [0, 0.001, 0],
-      "radius": 0.5,
-      "material": "glass"
-    },
-    {
-      "type": "sphere",
-      "center": [0, 0.001, 0],
-      "radius": 0.4,
-      "material": "air"
-    },
-    {
-      "type": "sphere",
       "center": [1.001, 0, 0],
       "radius": 0.5,
       "material": "metal"
@@ -48,9 +60,22 @@
 
     {
       "type": "sphere",
-      "center": [0.5, -0.5, 0.5],
-      "radius": 0.1,
-      "material": "green_light"
+      "center": [0, 0.001, 0],
+      "radius": 0.5,
+      "material": "water"
+    },
+    {
+      "type": "sphere",
+      "center": [0, 0.001, 0],
+      "radius": 0.4,
+      "material": "air"
+    },
+
+    {
+      "type": "sphere",
+      "center": [-150, 50, -150],
+      "radius": 50,
+      "material": "sun"
     }
   ]
 }

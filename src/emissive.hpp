@@ -4,7 +4,7 @@
 
 class Emissive : public Material {
  public:
-  Emissive(const Color& light);
+  Emissive(const Color& color, float intensity);
 
   Color Emitted() const override;
 
