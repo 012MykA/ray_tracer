@@ -1,5 +1,6 @@
 #pragma once
 
+#include <algorithm>
 #include <limits>
 
 struct Interval {
@@ -8,6 +9,8 @@ struct Interval {
 
   Interval() = default;
   Interval(float mn, float mx) : min{mn}, max{mx} {}
+  Interval(const Interval& a, const Interval& b)
+      : min(std::min(a.min, b.min)), max(std::max(a.max, b.max)) {}
 
   float Size() const { return max - min; }
 

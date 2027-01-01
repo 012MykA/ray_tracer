@@ -2,6 +2,7 @@
 
 #include <memory>
 
+#include "aabb.hpp"
 #include "interval.hpp"
 #include "ray.hpp"
 
@@ -22,4 +23,6 @@ class Hittable {
   virtual ~Hittable() = default;
 
   virtual bool Hit(const Ray& ray, Interval ray_t, HitRecord& rec) const = 0;
+
+  virtual AABB BoundingBox() const = 0;
 };

@@ -2,13 +2,11 @@
 
 #include "camera.hpp"
 #include "hittable_list.hpp"
-#include "rtweekend_scene.hpp"
 #include "scene_parser.hpp"
 
 int main(int argc, char const* argv[]) {
   HittableList world;
-  // ParseScene("config/scene.json", world);
-  SetupRTWeekendScene(world);
+  ParseScene("config/scene.json", world);
 
   Camera cam;
   ParseCamera("config/camera.json", cam);

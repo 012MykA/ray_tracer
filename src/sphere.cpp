@@ -1,7 +1,10 @@
 #include "sphere.hpp"
 
 Sphere::Sphere(Point3 center, float radius, std::shared_ptr<Material> mat)
-    : m_Center(center), m_Radius(radius), m_Mat(std::move(mat)) {}
+    : m_Center(center), m_Radius(radius), m_Mat(std::move(mat)) {
+  Vec3 rvec(m_Radius);
+  m_Box = AABB(m_Center - rvec, m_Center + rvec);
+}
 
 bool Sphere::Hit(const Ray& ray, Interval ray_t, HitRecord& rec) const {
   Vec3 oc = m_Center - ray.origin;
@@ -31,3 +34,5 @@ bool Sphere::Hit(const Ray& ray, Interval ray_t, HitRecord& rec) const {
 
   return true;
 }
+
+AABB Sphere::BoundingBox() const { return m_Box; }
