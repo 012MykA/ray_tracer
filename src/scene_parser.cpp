@@ -99,6 +99,7 @@ bool ParseCamera(const std::filesystem::path& filename, Camera& cam) {
 
     cam.look_from = data.value("look_from", cam.look_from);
     cam.look_at = data.value("look_at", cam.look_at);
+    cam.up = data.value("up", cam.up);
     cam.fov = data.value("fov", cam.fov);
 
     cam.samples_per_pixel =
