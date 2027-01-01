@@ -26,8 +26,8 @@ Image Camera::Render(const Hittable& world) {
       "  Resolution    : {}x{} ({:.2f} MB)\n"
       "  Samples       : {} spp | Max Depth: {}\n"
       "  Look From     : {} -> Look At: {}\n"
-      "  FOV           : {:.1f} deg\n"
-      "  Defocus angle : {}\n"
+      "  FOV           : {} deg\n"
+      "  Defocus angle : {} deg\n"
       "  Focus dist    : {}\n",
       image_width, image_height, img_size_mb, samples_per_pixel, max_depth,
       look_from.repr(), look_at.repr(), fov, defocus_angle, focus_dist);
