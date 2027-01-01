@@ -1,3 +1,6 @@
+#include <thread>
+
+#include "beep.hpp"
 #include "camera.hpp"
 #include "hittable_list.hpp"
 #include "rtweekend_scene.hpp"
@@ -18,4 +21,9 @@ int main(int argc, char const* argv[]) {
 
   Image img = cam.Render(world);
   img.Save(output);
+
+  for (size_t i = 0; i < 5; i++) {
+    beep(1000, 1000);
+    std::this_thread::sleep_for(std::chrono::milliseconds(500));
+  }
 }
