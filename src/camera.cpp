@@ -113,11 +113,9 @@ void Camera::Init() {
 }
 
 Color Camera::SkyColor(const Ray& r) const {
-  // Vec3 unit_direction = normalize(r.direction);
-  // auto a = 0.5 * (unit_direction.y + 1.0);
-  // return (1.0 - a) * Color(1.0, 1.0, 1.0) + a * Color(0.5, 0.7, 1.0);
-
-  return Color(0.05f);
+  Vec3 unit_direction = normalize(r.direction);
+  auto a = 0.5 * (unit_direction.y + 1.0);
+  return (1.0 - a) * Color(1.0, 1.0, 1.0) + a * Color(0.5, 0.7, 1.0);
 }
 
 Color Camera::TraceRay(const Ray& ray, const Hittable& world,
