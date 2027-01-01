@@ -1,6 +1,6 @@
 #include "emissive.hpp"
 
 Emissive::Emissive(const Color& color, float intensity)
-    : m_Light(color * intensity) {}
+    : m_Emission(color * intensity) {}
 
-Color Emissive::Emitted() const { return m_Light; }
+Color Emissive::Emitted() const { return m_Emission; }

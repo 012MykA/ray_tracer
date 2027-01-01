@@ -9,5 +9,5 @@ class Emissive : public Material {
   Color Emitted() const override;
 
  private:
-  Color m_Light;
+  Color m_Emission;
 };
