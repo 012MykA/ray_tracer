@@ -19,7 +19,7 @@ bool Dielectric::Scatter(const Ray& r_in, const HitRecord& rec,
   scattered.origin = rec.p;
 
   if (ri * sin_theta > 1.0f || reflectance(cos_theta, ri) > random_float()) {
-    scattered.direction = reflect(unit_dir, rec.normal);  // стек не меняется
+    scattered.direction = reflect(unit_dir, rec.normal);
   } else {
     scattered.direction = refract(unit_dir, rec.normal, ri);
     if (rec.front_face)

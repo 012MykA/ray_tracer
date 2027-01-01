@@ -59,13 +59,13 @@ bool ParseScene(const std::filesystem::path& filename, HittableList& world) {
           break;
         }
         case MaterialType::Emissive: {
-          Color color = item.at("albedo");
+          Color color = item.at("color");
           float intensity = item.value("intensity", 1.0f);
           mat_map[name] = std::make_shared<Emissive>(color, intensity);
           break;
         }
         default: {
-          std::cout << "[Parser] Unknown material type: " << item.at("type")
+          std::cerr << "[Parser] Unknown material type: " << item.at("type")
                     << std::endl;
         }
       }
@@ -82,7 +82,7 @@ bool ParseScene(const std::filesystem::path& filename, HittableList& world) {
       }
     }
   } catch (const std::exception& e) {
-    std::cout << "[Parser] Error: " << e.what() << std::endl;
+    std::cerr << "[Parser] Error: " << e.what() << std::endl;
     return false;
   }
 
@@ -106,7 +106,7 @@ bool ParseCamera(const std::filesystem::path& filename, Camera& cam) {
     cam.max_depth = data.value("max_depth", cam.max_depth);
 
   } catch (const std::exception& e) {
-    std::cout << "[Parser] Error: " << e.what() << std::endl;
+    std::cerr << "[Parser] Error: " << e.what() << std::endl;
     return false;
   }
 

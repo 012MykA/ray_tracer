@@ -6,32 +6,32 @@
       "name": "metal",
       "type": "metal",
       "albedo": [0.8, 0.8, 0.8],
-      "fuzz": 0.05
+      "fuzz": 0.1
     },
 
     {
       "name": "red_light",
       "type": "emissive",
-      "albedo": [1.0, 0.0, 0.0],
+      "color": [1, 0, 0],
       "intensity": 5
     },
     {
       "name": "green_light",
       "type": "emissive",
-      "albedo": [0.0, 1.0, 0.0],
+      "color": [0, 1, 0],
       "intensity": 5
     },
     {
       "name": "blue_light",
       "type": "emissive",
-      "albedo": [0.0, 0.0, 1.0],
+      "color": [0, 0, 1],
       "intensity": 5
     },
     {
       "name": "sun",
       "type": "emissive",
-      "albedo": [1.0, 0.88, 0.75],
-      "intensity": 30
+      "color": [1.0, 0.88, 0.75],
+      "intensity": 15
     },
 
     { "name": "glass", "type": "dielectric", "ior": 1.5 },
@@ -62,7 +62,7 @@
       "type": "sphere",
       "center": [0, 0.001, 0],
       "radius": 0.5,
-      "material": "water"
+      "material": "glass"
     },
     {
       "type": "sphere",
@@ -73,9 +73,9 @@
 
     {
       "type": "sphere",
-      "center": [-150, 50, -150],
-      "radius": 50,
-      "material": "sun"
+      "center": [0.5, -0.5, 0.5],
+      "radius": 0.1,
+      "material": "green_light"
     }
   ]
 }

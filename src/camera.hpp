@@ -8,10 +8,10 @@
 
 class Camera {
  public:
-  uint32_t image_width;
-  uint32_t image_height;
+  uint32_t image_width{1920};
+  uint32_t image_height{1080};
 
-  float fov = 90.0f;
+  float fov = 45.0f;
   Point3 look_from{0, 0, 1};
   Point3 look_at{0, 0, 0};
   Vec3 up{0, 1, 0};

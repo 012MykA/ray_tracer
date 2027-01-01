@@ -10,9 +10,24 @@
       "albedo": [0.8, 0.8, 0.8],
       "fuzz": 0.05
     },
-    { "name": "red_light", "type": "emissive", "color": [100.0, 0.0, 0.0] },
-    { "name": "green_light", "type": "emissive", "color": [0.0, 100.0, 0.0] },
-    { "name": "blue_light", "type": "emissive", "color": [0.0, 0.0, 100.0] }
+    {
+      "name": "red_light",
+      "type": "emissive",
+      "color": [1, 0, 0],
+      "intensity": 100
+    },
+    {
+      "name": "green_light",
+      "type": "emissive",
+      "color": [0, 1, 0],
+      "intensity": 100
+    },
+    {
+      "name": "blue_light",
+      "type": "emissive",
+      "color": [0, 0, 1],
+      "intensity": 100
+    }
   ],
   "objects": [
     {
