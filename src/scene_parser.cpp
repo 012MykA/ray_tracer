@@ -96,15 +96,16 @@ bool ParseCamera(const std::filesystem::path& filename, Camera& cam) {
 
     cam.image_width = data.value("image_width", cam.image_width);
     cam.image_height = data.value("image_height", cam.image_height);
+    cam.samples_per_pixel =
+        data.value("samples_per_pixel", cam.samples_per_pixel);
+    cam.max_depth = data.value("max_depth", cam.max_depth);
 
     cam.look_from = data.value("look_from", cam.look_from);
     cam.look_at = data.value("look_at", cam.look_at);
     cam.up = data.value("up", cam.up);
     cam.fov = data.value("fov", cam.fov);
-
-    cam.samples_per_pixel =
-        data.value("samples_per_pixel", cam.samples_per_pixel);
-    cam.max_depth = data.value("max_depth", cam.max_depth);
+    cam.defocus_angle = data.value("defocus_angle", cam.defocus_angle);
+    cam.focus_dist = data.value("focus_dist", cam.focus_dist);
 
   } catch (const std::exception& e) {
     std::cerr << "[Parser] Error: " << e.what() << std::endl;

@@ -23,12 +23,14 @@ Image Camera::Render(const Hittable& world) {
 
   std::cout << std::format(
       "[Camera] Render Settings:\n"
-      "  Resolution : {}x{} ({:.2f} MB)\n"
-      "  Samples    : {} spp | Max Depth: {}\n"
-      "  FOV        : {:.1f} deg\n"
-      "  Look From  : {} -> Look At: {}\n",
-      image_width, image_height, img_size_mb, samples_per_pixel, max_depth, fov,
-      look_from.repr(), look_at.repr());
+      "  Resolution    : {}x{} ({:.2f} MB)\n"
+      "  Samples       : {} spp | Max Depth: {}\n"
+      "  Look From     : {} -> Look At: {}\n"
+      "  FOV           : {:.1f} deg\n"
+      "  Defocus angle : {}\n"
+      "  Focus dist    : {}\n",
+      image_width, image_height, img_size_mb, samples_per_pixel, max_depth,
+      look_from.repr(), look_at.repr(), fov, defocus_angle, focus_dist);
 
 #if CAMERA_RENDER_COUNDOWN
   for (size_t i = CAMERA_RENDER_COUNDOWN; i-- > 0;) {
@@ -89,10 +91,9 @@ Image Camera::Render(const Hittable& world) {
 void Camera::Init() {
   m_CameraCenter = look_from;
 
-  float focal_length = (look_from - look_at).length();
   float theta = radians(fov);
   float h = std::tan(theta / 2);
-  float viewport_height = 2.0f * h * focal_length;
+  float viewport_height = 2.0f * h * focus_dist;
   float viewport_width =
       viewport_height * (static_cast<float>(image_width) / image_height);
 
@@ -107,9 +108,12 @@ void Camera::Init() {
   m_PixelDeltaV = viewport_v / image_height;
 
   Point3 viewport_upper_left =
-      m_CameraCenter - (focal_length * w) - viewport_u / 2 - viewport_v / 2;
-
+      m_CameraCenter - (focus_dist * w) - viewport_u / 2 - viewport_v / 2;
   m_Pixel00Loc = viewport_upper_left + 0.5f * (m_PixelDeltaU + m_PixelDeltaV);
+
+  float defocus_radius = focus_dist * std::tan(radians(defocus_angle / 2));
+  m_DefocusDiskU = u * defocus_radius;
+  m_DefocusDiskV = v * defocus_radius;
 }
 
 Color Camera::SkyColor(const Ray& r) const {
@@ -144,7 +148,7 @@ Ray Camera::GetRay(uint32_t x, uint32_t y) const {
   Point3 pixel_sample = m_Pixel00Loc + (x + offset.x) * m_PixelDeltaU +
                         (y + offset.y) * m_PixelDeltaV;
 
-  Point3 origin = m_CameraCenter;
+  Point3 origin = (defocus_angle <= 0) ? m_CameraCenter : DefocusDiskSample();
   Vec3 direction = pixel_sample - origin;
 
   return Ray{origin, direction};
@@ -152,4 +156,9 @@ Ray Camera::GetRay(uint32_t x, uint32_t y) const {
 
 Vec3 Camera::SampleSquare() const {
   return Vec3(random_float() - 0.5f, random_float() - 0.5f, 0.0f);
+}
+
+Point3 Camera::DefocusDiskSample() const {
+  Point3 p = random_unit_vec3_on_disk();
+  return m_CameraCenter + (p.x * m_DefocusDiskU) + (p.y * m_DefocusDiskV);
 }

@@ -18,3 +18,5 @@ Vec3 random_vec3(float min = 0.0f, float max = 1.0f);
 Vec3 random_unit_vec3();
 
 Vec3 random_unit_vec3_on_hemisphere(const Vec3& normal);
+
+Vec3 random_unit_vec3_on_disk();

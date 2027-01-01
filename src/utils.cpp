@@ -19,6 +19,7 @@ Vec3 random_vec3(float min, float max) {
 }
 
 Vec3 random_unit_vec3() {
+  // TODO: find a better solution
   do {
     Vec3 v = random_vec3(-1.0f, 1.0f);
     float lensq = v.length_squared();
@@ -33,4 +34,12 @@ Vec3 random_unit_vec3_on_hemisphere(const Vec3& normal) {
     return unit_vec;
   }
   return -unit_vec;
+}
+
+Vec3 random_unit_vec3_on_disk() {
+  // TODO: find a better solution
+  do {
+    Vec3 p{random_float(-1.0f, 1.0f), random_float(-1.0f, 1.0f), 0.0f};
+    if (p.length_squared() < 1.0f) return p;
+  } while (true);
 }
