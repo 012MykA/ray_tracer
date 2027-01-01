@@ -26,7 +26,7 @@ void SetupRTWeekendScene(HittableList& world) {
           sphere_material = std::make_shared<Lambertian>(albedo);
         } else if (choose_mat < 0.5) {
           // metal
-          auto albedo = random_vec3(0.5f, 1);
+          auto albedo = random_vec3() * random_vec3();
           auto fuzz = random_float(0, 0.5f);
           sphere_material = std::make_shared<Metal>(albedo, fuzz);
         } else if (choose_mat < 0.75f) {
