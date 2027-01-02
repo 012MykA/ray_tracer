@@ -1,7 +1,7 @@
 {
   "image_width": 1920,
   "image_height": 1080,
-  "samples_per_pixel": 500,
+  "samples_per_pixel": 10,
   "max_depth": 50,
 
   "look_from": [0, 0, 3],

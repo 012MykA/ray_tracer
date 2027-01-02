@@ -8,7 +8,7 @@ struct Interval {
   float max = std::numeric_limits<float>::max();
 
   Interval() = default;
-  Interval(float mn, float mx) : min{mn}, max{mx} {}
+  constexpr Interval(float mn, float mx) : min{mn}, max{mx} {}
   Interval(const Interval& a, const Interval& b)
       : min(std::min(a.min, b.min)), max(std::max(a.max, b.max)) {}
 
