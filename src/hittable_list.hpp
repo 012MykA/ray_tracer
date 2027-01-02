@@ -16,5 +16,5 @@ class HittableList final : public Hittable {
 
  private:
   std::vector<std::shared_ptr<Hittable>> m_Objects;
-  AABB m_Box;
+  AABB m_Box = AABB::empty;
 };

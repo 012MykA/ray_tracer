@@ -2,6 +2,9 @@
 
 #include <algorithm>
 
+AABB::AABB(const Interval& x, const Interval& y, const Interval& z)
+    : x(x), y(y), z(z) {}
+
 AABB::AABB(const Point3& a, const Point3& b)
     : x(a.x < b.x ? Interval(a.x, b.x) : Interval(b.x, a.x)),
       y(a.y < b.y ? Interval(a.y, b.y) : Interval(b.y, a.y)),
@@ -33,10 +36,10 @@ bool AABB::Hit(const Ray& r, Interval ray_t) const {
   return true;
 }
 
-const Interval& AABB::AxisInterval(int exis) const {
-  if (exis == 1)
+const Interval& AABB::AxisInterval(int axis) const {
+  if (axis == 1)
     return y;
-  else if (exis == 2)
+  else if (axis == 2)
     return z;
   return x;
 }

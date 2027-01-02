@@ -1,11 +1,14 @@
 #include "hittable_list.hpp"
 
 void HittableList::Add(std::shared_ptr<Hittable> obj) {
-  m_Objects.push_back(std::move(obj));
   m_Box = AABB(m_Box, obj->BoundingBox());
+  m_Objects.push_back(std::move(obj));
 }
 
-void HittableList::Clear() { m_Objects.clear(); }
+void HittableList::Clear() {
+  m_Objects.clear();
+  m_Box = AABB::empty;
+}
 
 bool HittableList::Hit(const Ray& ray, Interval ray_t, HitRecord& rec) const {
   bool hit_anything = false;
