@@ -16,6 +16,8 @@ struct AABB {
 
   const Interval& AxisInterval(int axis) const;
 
+  int LongestAxis() const;
+
   static const AABB empty;
   static const AABB universe;
 };

@@ -58,32 +58,38 @@ Image Camera::Render(const Hittable& world) {
       }
       result.SetPixel(x, y, pixel_color / samples_per_pixel);
     }
+
 #if SHOW_RENDER_PROGRESS
     std::lock_guard<std::mutex> lock(cmd_mtx);
     progress++;
 
     float elapsed_sec = render_timer.ElapsedSeconds();
     float time_per_row = elapsed_sec / progress;
-    int eta_sec = static_cast<int>(time_per_row * (image_height - progress));
+    uint32_t eta_sec = static_cast<uint32_t>(
+        std::max(0.0f, time_per_row * (image_height - progress)));
 
-    int mins = eta_sec / 60;
-    int secs = eta_sec % 60;
+    uint32_t hours = eta_sec / 3600;
+    uint32_t mins = (eta_sec / 60) % 60;
+    uint32_t secs = eta_sec % 60;
 
     std::cout << std::format(
-                     "\r[Camera] Rendering: {}% | ETA: {:02d}:{:02d}    ",
-                     progress * 100 / image_height, mins, secs)
+                     "\r[Camera] Rendering: {}% | ETA: {:02}:{:02}:{:02}      ",
+                     progress * 100 / image_height, hours, mins, secs)
               << std::flush;
 #endif
   });
 
-  std::cout << "\r                                            " << std::flush;
-  std::cout << "\r[Camera] Rendered in ";
-  if (float elapsed = render_timer.ElapsedMilliseconds(); elapsed < 1000.0f) {
-    std::cout << elapsed << "ms";
-  } else {
-    std::cout << render_timer.ElapsedSeconds() << "s";
+  {
+    uint32_t total_sec = static_cast<uint32_t>(render_timer.ElapsedSeconds());
+    uint32_t hours = total_sec / 3600;
+    uint32_t mins = (total_sec / 60) % 60;
+    uint32_t secs = total_sec % 60;
+
+    std::cout << std::format(
+                     "\r[Camera] Rendered in {:02}:{:02}:{:02}            \n",
+                     hours, mins, secs)
+              << std::flush;
   }
-  std::cout << std::endl;
 
   return result;
 }

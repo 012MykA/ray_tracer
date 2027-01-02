@@ -40,3 +40,8 @@ const Interval& AABB::AxisInterval(int axis) const {
     return z;
   return x;
 }
+
+int AABB::LongestAxis() const {
+  if (x.Size() > y.Size()) return x.Size() > z.Size() ? 0 : 2;
+  return y.Size() > z.Size() ? 1 : 2;
+}

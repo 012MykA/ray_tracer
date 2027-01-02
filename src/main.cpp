@@ -16,7 +16,7 @@ int main(int argc, char const* argv[]) {
   // ParseScene("config/scene.json", world);
   SetupRTWeekendScene(world);
 
-  if (std::ranges::contains(args, "--bvh")) {
+  if (!std::ranges::contains(args, "--nobvh")) {
     world = HittableList(std::make_shared<BVHNode>(world));
     std::cout << "Using BVH optimization" << std::endl;
   }

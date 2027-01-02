@@ -1,16 +1,23 @@
 #include "bvh.hpp"
 
 #include <algorithm>
+#include <iostream>
 
 #include "utils.hpp"
 
 BVHNode::BVHNode(HittableList world)
-    : BVHNode(world.objects, 0, world.objects.size()) {}
+    : BVHNode(world.objects, 0, world.objects.size()) {
+  std::cout << "Building BVH for " << world.objects.size() << " objects"
+            << std::endl;
+}
 
 BVHNode::BVHNode(std::vector<std::shared_ptr<Hittable>>& objects, size_t start,
                  size_t end) {
-  int axis = random_int(0, 2);
+  m_Box = AABB::empty;
+  for (size_t i = start; i < end; ++i)
+    m_Box = AABB(m_Box, objects[i]->BoundingBox());
 
+  int axis = m_Box.LongestAxis();
   auto comparator = (axis == 0)   ? box_x_compare
                     : (axis == 1) ? box_y_compare
                                   : box_z_compare;
@@ -29,8 +36,6 @@ BVHNode::BVHNode(std::vector<std::shared_ptr<Hittable>>& objects, size_t start,
     m_Left = std::make_shared<BVHNode>(objects, start, mid);
     m_Right = std::make_shared<BVHNode>(objects, mid, end);
   }
-
-  m_Box = AABB{m_Left->BoundingBox(), m_Right->BoundingBox()};
 }
 
 bool BVHNode::Hit(const Ray& ray, Interval ray_t, HitRecord& rec) const {
