@@ -7,6 +7,11 @@
 
 class HittableList final : public Hittable {
  public:
+  std::vector<std::shared_ptr<Hittable>> objects;
+
+  HittableList() = default;
+  HittableList(std::shared_ptr<Hittable> obj) { Add(obj); }
+
   void Add(std::shared_ptr<Hittable> obj);
   void Clear();
 
@@ -15,6 +20,5 @@ class HittableList final : public Hittable {
   AABB BoundingBox() const override;
 
  private:
-  std::vector<std::shared_ptr<Hittable>> m_Objects;
   AABB m_Box = AABB::empty;
 };

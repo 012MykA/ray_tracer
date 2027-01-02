@@ -13,6 +13,11 @@ float random_float(float min, float max) {
   return float_dist(gen);
 }
 
+int random_int(int min, int max) {
+  std::uniform_int_distribution<int> int_dist(min, max);
+  return int_dist(gen);
+}
+
 Vec3 random_vec3(float min, float max) {
   return Vec3{random_float(min, max), random_float(min, max),
               random_float(min, max)};

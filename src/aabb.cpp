@@ -2,9 +2,6 @@
 
 #include <algorithm>
 
-AABB::AABB(const Interval& x, const Interval& y, const Interval& z)
-    : x(x), y(y), z(z) {}
-
 AABB::AABB(const Point3& a, const Point3& b)
     : x(a.x < b.x ? Interval(a.x, b.x) : Interval(b.x, a.x)),
       y(a.y < b.y ? Interval(a.y, b.y) : Interval(b.y, a.y)),

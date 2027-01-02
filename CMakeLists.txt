@@ -21,6 +21,7 @@ add_executable(ray_tracer
     src/scene_parser.cpp
     src/emissive.cpp
     src/aabb.cpp
+    src/bvh.cpp
 )
 
 target_link_libraries(ray_tracer PUBLIC nlohmann_json::nlohmann_json)

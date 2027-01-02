@@ -8,7 +8,7 @@
 #include "sphere.hpp"
 #include "utils.hpp"
 
-void SetupRTWeekendScene(HittableList& world) {
+inline void SetupRTWeekendScene(HittableList& world) {
   auto ground_material = std::make_shared<Lambertian>(Color(0.5f));
   world.Add(
       std::make_shared<Sphere>(Point3(0, -1000, 0), 1000.0f, ground_material));
